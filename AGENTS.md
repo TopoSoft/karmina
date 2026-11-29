@@ -3,6 +3,11 @@
 Read README.md and docs/ before implementation. Keep documentation aligned with
 working behavior and distinguish implemented features from proposals.
 
+For reference-driven camera previs and controlled video finishing, read
+`docs/previs-video-workflow.md`. It is reviewed planning guidance, not an
+implemented generation pipeline or permission to execute imported prompts,
+open unreviewed Blender files, activate providers, or spend money.
+
 - Work on task branches, never directly on main.
 - Preserve animation and photorealistic workflows as first-class production modes.
 - Scope tenant-owned records, jobs, assets, and review access by tenant_id.

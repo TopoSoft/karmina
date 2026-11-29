@@ -1,0 +1,265 @@
+﻿Как создать бесшовное видео длительностью 30 секунд с помощью Codex, Blender и SeDance 2.5 
+
+
+Практический разбор создания непрерывного видео: кот пытается поймать муху, камера следует за ней через спальню, под кроватью, мимо лампы и полок, а затем вылетает в окно. Процесс объединяет визуальные референсы, черновую 3D-сцену в Blender, работу с Codex и генеративную обработку видео.
+В первую очередь Codex может написать за вас сценарий. Самое главное — объяснить ему, что именно вам нужно. После этого вы добавляете визуальные референсы и концепт-борды, которые заранее сгенерировали в Nano Banana, ChatGPT или где угодно ещё.
+На основе этих референсов в сочетании со сценарием Codex создаёт для вас сцену в Blender. Скорее всего, с первого раза она не будет полностью соответствовать тому, что вам нужно, поэтому придётся внести некоторые правки.
+При этом Codex может задать в Blender все движения камеры, её маршрут, повороты, композицию и основные движения объектов. Вам остаётся только контролировать результат и при необходимости вносить корректировки.
+Далее всё это переносится в видеогенератор, которому уже предоставляется свобода в деталях внешности, проработке окружения и естественной анимации.
+Главный принцип: Codex и Blender отвечают за пространство, композицию, движения и точный контроль камеры, а видеогенератор — за визуальные детали и естественность анимации. Чем точнее вы разграничите эти задачи, тем проще будет управлять конечным результатом и сокращать количество платных прогонов.
+
+
+
+
+Рабочая последовательность
+1. Подготовить мастер-референс, ракурсы окружения и изображения персонажей.
+2. Собрать с помощью Codex простой превиз в Blender и настроить непрерывный проход камеры.
+3. Сверить композицию и разворот объектов с фотографиями, убрать лишние повторы и ошибки.
+4. Использовать абстрактные маркеры там, где подробная болванка мешает реалистичной генерации.
+5. Проверить сложные моменты в Seedance 2.5 Draft на 480p.
+6. Уточнить превиз и промпт, затем выполнить финальную обработку в подходящем режиме генерации.
+7. Проверить траекторию, анатомию, действия кота, постоянство окружения и отсутствие остатков маркеров.
+
+
+1 Мастер референс и подготовка изображений
+Работа началась с мастер-референса, созданного в ChatGPT/NanaBanana Pro. Затем были подготовлены изображения, раскрывающие одну и ту же сцену с разных сторон, и отдельные референсы персонажей. В этом проекте окружение в ChatGPT получалось недостаточно качественным, поэтому итоговые изображения окружения делались в Google Flow. Муха также лучше всего получилась в Google Flow. Удачным результатом в ChatGPT стал референс кота.
+Для спальни использовались bedroom1.jpg, bedroom2.jpg, bedroom3.jpg и bedroom4.jpg. Они показывают планировку, кровать, стол, окно, полки, растения, освещение и женщину с книгой. under_bed.jpg отдельно задаёт вид пространства под кроватью: деревянные рейки, коробки, книги, обувь, носки, пыль и боковой свет. street.jpg служит визуальным ориентиром для улицы. fly.jpg и cat.png задают внешний вид одной мухи и одного рыжего кота в разных ракурсах.
+Ракурсы одного персонажа не должны превращаться в несколько животных. Аналогично, фотографии спальни описывают одно помещение, а не набор разных локаций.
+Фотореференсы окружения и персонажей
+Спальня Общий вид bedroom1.jpg
+
+
+  
+
+Спальня Потолок лампа и полки bedroom2.jpg
+
+
+  Спальня Обратный ракурс bedroom3.jpg
+
+
+  Спальня Рабочий стол и окно bedroom4.jpg
+ 
+  Пространство под кроватью under_bed.jpg
+
+
+  Улица street.jpg
+
+
+  Муха Внешний вид в разных ракурсах fly.jpg
+
+
+  Кот Внешний вид в разных ракурсах cat.png
+
+
+  2 Черновая сцена и проход камеры в Blender
+Следующий шаг — попросить Codex приблизительно повторить сцену в Blender по мастер-референсам и создать проход камеры. Для этого достаточно простых объёмов и цветовых обозначений: кровать, стол, стул, полки, окно, препятствия под кроватью и условные персонажи. Такой черновой ролик называется превизом: он позволяет проверить постановку до создания реалистичного изображения.
+Задумка — погружённый в действие пролёт на масштабе насекомого, с камерой, связанной с движением мухи. В приложенном промпте это реализовано как следование чуть сзади и сверху: сама муха видна впереди. Это важно отличать от буквального взгляда из глаз мухи, при котором её тело не должно находиться перед камерой.
+В исходной последовательности длительностью около 28 секунд муха встречается с котом у стола, летит под кроватью, огибает стул, поднимается к лампе и полкам и уходит через окно. Blender задаёт маршрут, высоту, повороты, темп и моменты встреч с котом.
+Объекты желательно размещать в соответствии с фотографиями хотя бы композиционно: совпадать должны положение крупных предметов, разворот мебели, характерные углы и силуэты. Прорабатывать каждую мелочь не требуется. При этом крупные расхождения в планировке мешают видеогенератору совместить фотографии с движущейся сценой.
+
+
+Ссылка на проект Blender. 
+Fly_Cat_Bedroom_POV_v36.blend 
+
+
+3 Около 30 правок и польза знания 3D
+Для доведения сцены в Blender потребовалось около 30 итераций правок через Codex. Этот этап показал, что работа через текстовые запросы остаётся последовательной доработкой: нужно просматривать результат, замечать ошибки и снова уточнять задачу.
+Даже базовое знание трёхмерного редактора заметно экономит время. Простые изменения — удалить лишний объект, добавить предмет, переместить или повернуть его — часто быстрее сделать вручную. Тогда не приходится каждый раз формулировать запрос, ждать выполнения и проверять, правильно ли он понят. Это также помогает сократить расходы на повторные обращения и дальнейшие генерации.
+Особое внимание нужно уделять визуальному беспорядку. Codex может интерпретировать хаос слишком упорядоченно и создавать одинаковые повторяющиеся элементы. Например, провода на столе могут превратиться в ряд похожих петель. Видеогенератор способен буквально воспроизвести этот рисунок. Поэтому превиз нужно внимательно осматривать, особенно в местах близкого пролёта камеры, и исправлять искусственную повторяемость до обработки видео.
+4 Проверка сложных моментов в Seedance 2.5 Draft
+В этом проекте тестовые прогоны делались в Seedance 2.5 Draft с разрешением 480p. Цель такого теста — проверить, как модель интерпретирует самый сложный участок: муху, её повороты, атаку кота, проход под кроватью, растения вблизи камеры или вылет через окно.
+Сначала стоит оценить движение и связность сцены: исчезают ли персонажи, остаётся ли понятной траектория, не проходит ли муха сквозь предметы и сохраняется ли пространство между кадрами. Если ошибка заложена в постановке, лучше исправить превиз или формулировку промпта до финального прогона.
+Низкое разрешение подходит для проверки идеи и поведения модели. Мелкие дефекты анатомии и текстур затем нужно отдельно оценивать в итоговом качестве.
+5 Почему абстрактный маркер мухи сработал лучше
+Сравнение результатов
+Первоначально в Blender использовалась болванка, похожая на муху. Видеогенератор слишком буквально переносил её форму и движение в результат. Вместо естественно летящего насекомого получался объект, сохраняющий условность исходной 3D-модели.
+После замены болванки на зелёный квадратик результат стал убедительнее. Квадратик задавал положение и ориентацию тела, а внешний вид, работу крыльев и естественную анимацию мухи можно было поручить видеогенератору. Важно сохранить направление движения и повороты тела по трём осям, при этом не заставлять модель копировать примитивную геометрию.
+Первый присланный скриншот показывает результат с квадратным маркером — более естественную интерпретацию мухи. Второй скриншот показывает результат с похожей на муху болванкой — более буквальное воспроизведение её формы. Это наблюдение из конкретного теста: в данном случае абстракция сработала лучше.
+Практический вывод: жёстко фиксировать следует то, что определяет постановку, — маршрут камеры, общую траекторию, масштаб и порядок событий. Для крыльев, лапок, мелких движений и реалистичных материалов полезно оставить свободу. При атаке кота можно разрешить короткое уклонение мухи с возвращением на основную траекторию.
+Рисунок 1 Результат с абстрактным квадратным маркером
+В первом тесте зелёный квадратик задавал траекторию и ориентацию. Внешность и естественную анимацию мухи достраивал видеогенератор.
+
+
+  
+
+Рисунок 2 Результат с болванкой в форме мухи
+При более конкретной исходной модели генератор буквальнее сохранил её форму. В этом сравнении результат выглядел менее естественно.
+
+
+  
+
+________________
+
+
+
+
+
+
+6 Генерация видео по изображениям и видеореференсу ( Higgsfield + Seedance 2.5 )
+Видеореференс из Blender объясняет движение, композицию, тайминг и взаимное расположение объектов. Фотореференсы объясняют внешний вид, материалы, свет и узнаваемость персонажей. В промпте нужно явно разделить эти роли и указать, что все цветные болванки подлежат полной замене.
+Для этой схемы в проекте использовался Seedance 2.5 Draft. Другой вариант — Kling VIDEO 3.0 Omni, который работает с изображениями, видео, элементами и текстом. В интерфейсах сервисов встречаются названия Omni Reference и Omni Edit; конкретный режим и лимит референсов нужно проверять на выбранной площадке. В использованном варианте Omni Edit количество референсов было ограничено.
+Higgsfield Genjutsu также подходит для обработки исходного видео и переноса движения. По опыту, он особенно полезен, когда требуется близко сохранить постановку исходного футажа; при этом обходился дороже Seedance и Kling. Точное воспроизведение без отличий не гарантируется, поэтому результат всё равно нужно проверять.
+Если уже есть подходящий футаж, его можно использовать как основу video-to-video. Если нужно самостоятельно управлять маршрутом, менять постановку или расширять сцену, основу можно подготовить в связке Codex и Blender, а затем обработать в Genjutsu или другом видеогенераторе. В этом проекте такой подход рассматривался как способ получить контроль над сценой и снизить затраты.
+7 Как устроен приложенный промпт
+Промпт просит превратить цветовой превиз в фотореалистичную непрерывную сцену. Он сохраняет стартовый кадр, маршрут камеры, порядок событий и примерно 28 секунд действия. Здесь «бесшовное видео» означает один проход без видимых склеек; замкнутый цикл с совпадением конца и начала не задаётся.
+В промпте отдельно описаны замена зелёного квадрата одной мухой, сохранение одного кота, присутствие женщины на кровати и реалистичные растения. Подкроватный участок должен опираться на under_bed.jpg. Улица устанавливается как единое стабильное пространство и сохраняется при вылете через окно. Кот активно пытается поймать муху, а она коротко уклоняется от лапы.
+Для свободы интерпретации особенно важны формулировки о реалистичном полёте и естественном движении крыльев. При повторном применении промпта стоит следить, чтобы длинный список ограничений не начинал подавлять эту свободу.
+В исходном тексте указан fly.png, а приложенный файл называется fly.jpg. При запуске нужно привести имя к фактически загруженному файлу. street.jpg в исходном промпте не указан: наружное пространство там предлагается создать самостоятельно. 
+
+
+Справочные ссылки
+Seedance 2.5 и режим Draft на Artlist
+Официальное руководство Kling VIDEO 3.0 Omni
+Higgsfield Genjutsu
+Приложение Полный промпт для Seedance 2.5 Draft
+Оба присланных текстовых файла содержат одинаковый промпт. Ниже приведён полный исходный текст без дублирования.
+Transform the uploaded color-blocked previs video into a photorealistic live-action sequence using the uploaded bedroom, Under Bed, fly, and cat image references.
+
+
+START FRAME AND SEQUENCE:
+Begin at the exact starting point of the uploaded previs video. Match its first-frame camera position, viewing direction, framing, and green fly placeholder’s location, replacing the previs appearance with photorealistic subjects and materials.
+
+
+Preserve the entire approximately 28-second sequence, its original order, camera route, pacing, and continuous shot structure. Follow the fly from the opening cat encounter, along the desk, through the next encounter, beneath the bed, past the chair, upward around the ceiling lamp and shelves, and finally past the cat near the window and outside.
+
+
+Do not skip the opening, shorten the approach, rearrange events, introduce cuts, or add an introductory shot.
+
+
+VIDEO AND PLACEHOLDER:
+Use the source video as the guide for camera movement, composition, timing, spatial relationships, and the fly’s overall flight path.
+
+
+The bright GREEN SQUARE is an animated placeholder controlling the fly’s position AND orientation. Completely replace it with ONE realistic housefly based on fly.png. The fly must appear INSTEAD OF the square, never alongside it. Remove the entire marker from EVERY frame, including its green color, silhouette, flat surface, and geometric shape. Reconstruct the background wherever the original marker extends beyond the replacement fly. No green marker remnants, outlines, patches, or trails may remain.
+
+
+The green fly placeholder defines the fly’s maximum on-screen size. The entire fly, including its wings and legs, must not exceed the placeholder’s projected bounds in any frame. It may be smaller. Do not enlarge the fly for visibility or to create a macro effect.
+
+
+Match the fly placeholder’s movement and rotation around all three local axes: pitch, yaw, and roll. Maintain consistent alignment between the placeholder’s axes and the fly’s body axes. As the square turns, tilts, or banks, the fly’s entire body must turn, tilt, or bank accordingly, matching the timing and direction. Do not move a fixed, camera-facing fly along the trajectory. Keep its changing orientation continuous, without sudden resets or unrelated spinning.
+
+
+The simplified ORANGE CAT MODELS indicate the same orange tabby appearing at successive stages of the chase. Replace them with ONE consistent, realistic cat based on cat.png. Preserve its appearance across every encounter. Follow the source for its location and supporting surface at each appearance. Do not create multiple cats. Animate the active hunting behavior described in the timeline below.
+
+
+The simplified WOMAN LYING ON THE BED is a character placeholder. Replace her with a photorealistic woman matching bedroom1.jpg, bedroom3.jpg, and bedroom4.jpg. Preserve her location, scale, reclining pose, gray sleeveless top, denim shorts, and the book she is reading. She remains on the bed throughout the sequence and must appear whenever included in the source framing. Do not remove her, replace her with bedding, or leave the bed empty.
+
+
+The GREEN PLANT MODELS around the shelves, desk, and window are environment placeholders, not fly markers. Replace them with realistic living houseplants matching the bedroom photographs: trailing pothos vines, slender stems, and individual green, heart-shaped leaves with natural variation, visible veins, subtle translucency, and occasional variegation. Preserve their placement, hanging lengths, and overall arrangement. Show detailed leaves and vines when the camera passes close beneath the shelves. Completely replace crude green shapes and simplified plant geometry. Keep the plants present; do not erase them along with the fly marker.
+
+
+The simplified space BENEATH THE BED must be replaced with the realistic environment shown in the uploaded image named Under Bed / under_bed.jpg. This image specifically defines the appearance of the under-bed flight section. Use it for the wooden floorboards, exposed wooden bed slats overhead, cardboard boxes, stacked books, worn shoes, scattered socks, dust, cobwebs, and low side lighting. Follow the video for camera movement, obstacle placement, and the clear flight route. Do not reproduce the photograph as a static frame; build its appearance into the moving scene.
+
+
+The exterior visible through the window is unfinished previs scenery, not an appearance reference. Completely replace all simplified outdoor trees, green blobs, buildings, and flat-colored shapes with a coherent, photorealistic residential neighborhood of your own design: natural leafy trees, believable houses, and daylight consistent with the bedroom. The small exterior glimpses in the bedroom photographs provide only general lighting context; they do not require an exact reconstruction.
+
+
+Establish ONE consistent exterior environment from its first appearance through the window and preserve it throughout the entire shot, including after the fly exits. Keep the same houses, rooflines, tree trunks, branches, and foliage in fixed spatial positions, with natural perspective and parallax as the camera moves. Objects may enter or leave the frame through camera movement or natural occlusion, but must not appear, disappear, change identity, or rearrange themselves between frames.
+
+
+For the exterior, use the source video only for the window location, camera viewpoint, and flight direction. Do not copy the outdoor placeholders’ crude shapes, geometry, materials, or exact arrangement. No original exterior placeholder geometry may remain visible in any frame. As the fly escapes through the open window, continue into this same established neighborhood without a cut or an environment change.
+
+
+All other simplified interior models and flat colors are previs placeholders. Replace the bed, furniture, books, ceiling lamp, and household objects with photorealistic equivalents while preserving their source placement and proportions. No original placeholder geometry may remain visible.
+
+
+IMAGE REFERENCES:
+Use bedroom1.jpg, bedroom2.jpg, bedroom3.jpg, and bedroom4.jpg as complementary views of the SAME bedroom. Recreate its wooden desk, monitor, keyboard, speakers, books, mug, chair, wooden bed, bedding, window, shelves, trailing plants, wall art, ceiling lamp, and warm natural daylight. These photographs describe one consistent environment, not separate shots.
+
+
+Follow the video for interior scene layout, object placement, camera movement, and timing. Use the photographs for appearance, materials, and lighting.
+
+
+Pay particular attention to the leafy vines hanging from the shelves and growing around the window. Give them realistic botanical detail, natural density, and irregular leaf spacing.
+
+
+Use the image named Under Bed / under_bed.jpg as the PRIMARY VISUAL REFERENCE whenever the fly and camera are beneath the bed, approximately 8–13 seconds into the video. Match its floor-level atmosphere, wooden bed construction, stored objects, surface textures, dust, cobwebs, and daylight entering from the side. Retain the source obstacle layout and flight route. This reference describes the underside of the same bedroom bed, not a separate location or shot.
+
+
+Use fly.png as the appearance and anatomy reference for one realistic housefly, with reddish compound eyes, a striped thorax, textured abdomen, fine body hairs, six legs, and one pair of translucent wings.
+
+
+Use cat.png as the identity reference for one realistic orange tabby, preserving its facial features, striped orange fur, white muzzle, chest, and paws throughout the video. The multiple views in the character sheets depict the same individual, not additional animals.
+
+
+STORY AND CAT ACTION:
+The cat is actively hunting the fly. At EVERY encounter shown in the source video, it attempts to catch the fly with one or both front paws. It must not merely sit and watch while the fly passes within reach.
+
+
+At EVERY paw attack, the fly must visibly react to the approaching paw with a brief evasive maneuver lasting only a fraction of a second: a small sideways or upward dart, a tight bank around the paw, or a short burst of acceleration that carries it just outside the paw’s reach. Synchronize this reaction with the actual paw movement so the near miss clearly results from the fly dodging. The paw never touches the fly. Do not let the fly continue unchanged through the attack. Allow only this small, temporary local deviation from the placeholder’s path, with matching natural body rotation. Immediately after clearing the paw, smoothly rejoin the original reference trajectory and resume its direction, orientation, speed, and timing until the next cat encounter. Keep the original camera path, overall route, encounter order, and shot duration unchanged. Do not add prolonged zigzags, loops, or extra encounters.
+
+
+The following time ranges identify approximate encounter windows. Synchronize each paw attempt with the fly’s actual position in the source video, keeping the camera route and overall timing intact.
+
+
+0–2 SECONDS — OPENING ENCOUNTER:
+The cat is on the chair beside the desk, as shown in the opening. It notices the approaching fly, tracks it with its eyes and head, and quickly reaches with a front paw to catch it. The paw narrowly misses. The fly evades the paw and continues along the desk. The camera moves onward, leaving the cat behind.
+
+
+AROUND 5.5–7 SECONDS — SECOND PAW ATTEMPT:
+During the next close encounter, centered around source frame 151, approximately 6.25 seconds, the cat makes another clear attempt to catch the fly with a front paw. It leans and transfers its weight naturally toward the insect. The fly slips past the paw and continues toward the under-bed route. Keep the paw movement clearly readable within the source framing.
+
+
+APPROXIMATELY 8–13 SECONDS — UNDER-BED PURSUIT AND INTERCEPTION:
+The fly travels beneath the bed, following the source route around the stored objects. Use Under Bed / under_bed.jpg as the primary appearance reference throughout this passage.
+
+
+The cat runs along the floor OUTSIDE the bed, parallel to its long side, tracking the fly through the gap beneath the frame. It heads toward the far opening to intercept the fly rather than following it underneath.
+
+
+As the fly reaches the exit shown in the source video, the cat lowers its body and reaches toward the opening with a front paw, attempting to catch it as it emerges. The fly dodges beyond the paw and continues. Keep the cat’s approach and interception physically plausible, using the source framing for any partial glimpses of its body or paws.
+
+
+APPROXIMATELY 13–15 SECONDS — CHAIR ENCOUNTER:
+As the fly passes behind and around the chair, the cat turns toward it and swipes through the available space with a front paw. The paw narrowly misses the fly and avoids intersecting the chair. The fly escapes around the chair and continues upward along the source path.
+
+
+APPROXIMATELY 15–25 SECONDS — LAMP AND SHELF PASSAGE:
+Follow the source flight around the ceiling lamp and toward the bookshelves. Preserve the camera turns, changes in height, and close passage beneath the shelf and past the trailing plants. Keep the woman on the bed present whenever visible. Do not insert an additional cat encounter into this section.
+
+
+APPROXIMATELY 25–28 SECONDS — FINAL CAT ENCOUNTER AND WINDOW ESCAPE:
+The fly approaches the cat near the window and passes between its ears. The cat immediately rises from its seated position onto its hind legs and swipes at the fly with a front paw.
+
+
+The fly dodges around the cat’s head. Clearly show active attempts to catch the fly rather than a passive head turn.
+
+
+The fly evades the paw attempt and escapes through the open window into the outside air, following the source exit direction. It must pass through the open part of the window, not through glass or the frame. The camera follows naturally into the same consistent exterior neighborhood already visible through the window.
+
+
+Throughout every encounter, use natural feline balance, flexible shoulders, realistic weight transfer, and believable paw contact, takeoff, and landing. Keep the cat on the supporting surfaces established by the video. Fit its actions into the existing encounter windows without extending the shot.
+
+
+CAMERA AND FOCUS:
+Use an immersive insect-scale camera following closely behind and slightly above the fly, keeping the fly visible ahead. Preserve the source camera trajectory, turns, banking, and changes in height.
+
+
+Use a subtle wide-angle feeling with minimal optical distortion and natural close-range perspective. Render the scene across the full rectangular frame, edge to edge. No darkened corners, vignette, black borders, circular mask, lens housing, or peripheral obstruction.
+
+
+Add a subtle macro feeling through moderately shallow depth of field, without increasing the fly’s size. Keep the fly and nearby surroundings readable while distant details soften into gentle optical blur. Preserve enough focus to show the cat’s face and paw movements during each encounter and detailed plant leaves during close shelf passages. Use smooth focus transitions without focus hunting.
+
+
+FLY REALISM:
+The fly’s appearance, flight, and wing movements must look natural and realistic for a real housefly.
+
+
+FLY LEGS AND ANATOMY:
+The fly must have exactly six anatomically correct legs: one front pair, one middle pair, and one hind pair, all attached to the thorax. Preserve all three pairs throughout the shot.
+
+
+Position the legs naturally with enough separation that they remain distinguishable when the viewing angle allows. Keep the front pair slightly lowered and offset from the body rather than permanently hidden against or inside the thorax. Keep the middle and hind pairs distinct.
+
+
+Maintain consistent leg anatomy during turns and perspective changes. Natural temporary occlusion is acceptable, but do not merge or remove limbs or make the fly appear to have only two legs throughout the sequence.
+
+
+FINAL LOOK:
+Photorealistic live-action footage with warm natural daylight, realistic skin and fur, detailed insect surfaces, lifelike leafy plants, convincing wood and fabric textures, coherent shadows, physically grounded cat movement, and natural motion blur.
+
+
+Preserve one small fly, one consistent orange tabby, and the woman reading on the bed. Every source cat encounter includes a clear attempt to catch the fly. Match the under-bed section to Under Bed / under_bed.jpg. Maintain one stable, photorealistic exterior throughout all window views and the final escape.
+
+
+No missing cat, woman, or plants; no visible green marker, colored placeholder geometry, crude plant models, oversized fly, darkened frame edges, cartoon features, duplicate characters, missing or extra limbs, merged legs, extra wings, distorted anatomy, floating paws, clipping through objects, flight through glass, visible teleportation, changing exterior scenery, abrupt scale changes, skipped opening, or added cuts.

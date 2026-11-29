@@ -61,6 +61,9 @@ Brief → story → script → storyboards → shots → sound → edit → revi
 - [Product scope and first release](docs/product.md)
 - [Architecture and domain boundaries](docs/architecture.md)
 - [Delivery milestones and acceptance](docs/delivery.md)
+- [Reviewed previs and video-finishing instructions](docs/previs-video-workflow.md)
+  with the original text snapshot and static import-security review. This is
+  planning guidance, not an implemented generation feature.
 
 ## Development principles
 
