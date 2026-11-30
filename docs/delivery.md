@@ -2,9 +2,34 @@
 
 A local preproduction vertical slice is implemented: persistent projects, six
 specialist role worksheets, revision history, approval gates, and JSON production
-packs. See README.md and agents.md for executable scope and runtime limitations.
-The milestones below remain the broader film-production roadmap. Asset upload,
-live agents, rendering, and SaaS readiness are not complete.
+packs. The 2026-11-30 increment adds trusted local MP4/PNG/JPEG import, shot trim
+and ordering, immutable cut versions, asynchronous conventional FFmpeg assembly,
+playback and MP4 download. See README.md and agents.md for executable scope.
+Live agents, AI generation, secure sensitive-media handling and SaaS readiness
+remain incomplete. Local assembly is not the complete film-production acceptance.
+
+## 2026-11-30 delivery and research gates
+
+- Delivered: provider-free local editing from existing owned test assets, with
+  original preservation, rights acknowledgement, revision conflict checks,
+  explicit saved-cut rendering and interrupted-job recovery.
+- Evidence: [local media acceptance](testing/local-media-2026-11-30.md) and
+  [independent review](testing/media-review-2026-11-30.md).
+- [Model/economics research](research/models-and-resale-2026-11-30.md): shortlist
+  and scenario costs, not signed resale rights or verified wholesale discounts.
+  Do not advertise below-direct pricing until an identical-workload comparison
+  includes retries, storage, fees, support and positive contribution margin.
+- [Private-media research](research/private-media-hosting-2026-11-30.md): no cloud
+  approval for the exact intimate-media workload. Keep that capability disabled.
+- Next integration gate: agree provider scope, retention/rights, secret storage
+  and any paid budget before connecting a real provider. Implement the existing
+  ohAgent production-process contract rather than inventing an agent engine.
+  Then measure a non-sensitive pilot with actual usage and independent output
+  review. Open-source local candidates require hardware benchmarks and license
+  notices, not an assumption of free inference or universal output suitability.
+- Production gates still include identity, private encrypted storage, hardened
+  media workers, consent/rights lifecycle, cancellation/deletion, usage ledger,
+  support and billing. No production deploy or paid activation was performed.
 
 ## 1. Local studio skeleton
 

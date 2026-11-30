@@ -26,6 +26,14 @@ provider usage. Requests selecting `ohagent` return `runtime_unavailable` (503)
 without modifying project state. There is no silent fallback from real execution
 to templates. The browser prominently identifies this limitation.
 
+Conventional media assembly is now separate from role execution. `karmina/media.py`
+imports trusted owned test footage and renders saved cuts with local FFmpeg.
+`provider_calls: 0` is recorded on cuts/exports. This is not an ohAgent adapter,
+AI generation, specialist execution, or a reviewer certification. The six worksheet
+approvals still produce a JSON pack, while the independent media workspace produces
+an MP4. Private adult-media infrastructure research does not authorize uploading
+intimate recordings to this prototype.
+
 ## Source evidence inspected
 
 The local ohAgent checkout was inspected read-only on 2026-11-24. Its worktree had

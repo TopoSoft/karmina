@@ -2,8 +2,28 @@
 
 The long-term design below is not a deployed system. The current local slice uses
 Python's standard-library HTTP server, SQLite snapshots, and browser JavaScript.
-It implements project/artifact/approval boundaries, not media production or SaaS
-authentication. See agents.md for its relationship to ohAgent.
+It implements project/artifact/approval boundaries plus conventional local
+MP4/PNG/JPEG import, versioned cuts and asynchronous FFmpeg MP4 assembly, not AI
+media generation or SaaS authentication. See agents.md for its relationship to ohAgent.
+
+## Implemented local media boundary
+
+`karmina/media.py` stores tenant/project-scoped metadata in SQLite and binary media
+in private generated directories beside the database. Original filenames are
+metadata, never filesystem paths. Cut snapshots pin immutable asset IDs and edits.
+One bounded worker assembles 720p24 H.264/AAC outputs, preserving source sound and
+padding silent intervals. HTTP playback supports byte ranges. Imports and renders
+are serialized. An advisory directory lock excludes a second process. Startup
+fails interrupted jobs and reconciles generated orphan files without rerunning
+paid or local work. No provider credentials or submissions exist.
+
+The 1 GiB project admission check includes derivatives, but rendering can have
+additional temporary overhead under per-file/process limits. This Linux prototype
+is trusted-file-only: no decoder sandbox, encryption, user authentication, secure
+deletion or production storage guarantees. Never expose it publicly or use it for
+intimate/client-confidential media. UI rights confirmation is not legal clearance.
+Local assembly does not fulfill the future generation, take comparison, budget
+ledger, cancellation, multi-user isolation or independent quality-review milestones.
 
 Production technology and model providers have not been selected. Evaluate current
 APIs, commercial rights, data retention, regional availability, and pricing before
