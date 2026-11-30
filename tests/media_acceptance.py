@@ -34,8 +34,16 @@ def main():
                 expect(page.locator('.media-asset')).to_have_count(1)
                 page.locator('.media-asset button').click()
                 page.locator('.cut-duration').fill('0.5')
+                pending = []
+                page.route('**/api/projects/*/cuts', lambda route: pending.append(route))
                 page.locator('#cut-save').click()
+                page.wait_for_function("document.querySelector('.cut-duration').disabled")
+                expect(page.locator('.cut-duration')).to_be_disabled()
+                assert pending
+                pending[0].continue_()
+                page.unroute('**/api/projects/*/cuts')
                 expect(page.locator('#cut-revision')).to_contain_text('1')
+                expect(page.locator('.cut-duration')).to_be_enabled()
                 page.once('dialog', lambda d: d.accept())
                 page.locator('#cut-render').click()
                 expect(page.locator('.media-export a')).to_be_visible(timeout=30000)
@@ -47,6 +55,19 @@ def main():
                 page.get_by_role('button', name='Real assembled film', exact=True).click()
                 expect(page.locator('.media-asset')).to_have_count(1)
                 expect(page.locator('.cut-entry')).to_have_count(1)
+                # Synthetic queued status isolates polling from render timing. Existing output remains real.
+                def queued_status(route):
+                    response = route.fetch()
+                    state = response.json()
+                    state['exports'].append({'id': 'poll-probe', 'cut_revision': 2, 'status': 'queued'})
+                    route.fulfill(response=response, json=state)
+                page.route('**/api/projects/*/media', queued_status)
+                page.locator('#media-refresh').click()
+                expect(page.locator('.media-export')).to_have_count(2)
+                page.evaluate("window.savedVideo = document.querySelector('.media-export video'); window.savedInput = document.querySelector('.cut-duration'); savedInput.focus()")
+                page.wait_for_timeout(2200)
+                assert page.evaluate("savedVideo === document.querySelector('.media-export video') && savedInput === document.querySelector('.cut-duration') && document.activeElement === savedInput")
+                page.unroute('**/api/projects/*/media')
                 for lang in ['en', 'lv', 'ru']:
                     page.locator('#language').select_option(lang)
                     for width in [320, 390, 768, 1440]:

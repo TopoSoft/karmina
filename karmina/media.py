@@ -1,6 +1,7 @@
 """Local, provider-free media assembly. Not a public upload or SaaS boundary."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+import fcntl
 import hashlib
 import json
 import math
@@ -10,9 +11,9 @@ import shutil
 import subprocess
 import tempfile
 import threading
-from uuid import uuid4
+from uuid import UUID, uuid4
 
-from .studio import StudioError, now, text
+from .studio import StudioError, now
 
 MAX_UPLOAD = 100 * 1024 * 1024
 MAX_PROJECT = 1024 * 1024 * 1024
@@ -66,6 +67,13 @@ class MediaStudio:
         self.root = Path(studio.path).resolve().parent / 'media'
         self.root.mkdir(mode=0o700, exist_ok=True)
         self.root.chmod(0o700)
+        self.owner = (self.root / '.owner.lock').open('a')
+        os.chmod(self.owner.name, 0o600)
+        try:
+            fcntl.flock(self.owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            self.owner.close()
+            raise StudioError('media_busy', 409) from None
         self.work = threading.Lock()
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='karmina-render')
         with closing(studio.connect()) as db, db:
@@ -77,9 +85,31 @@ class MediaStudio:
                 if job['status'] in ('queued', 'running'):
                     job.update(status='failed', error='render_interrupted')
                     self._update(db, tenant, project, job)
+            # Exclusive ownership makes startup reconciliation safe from active workers.
+            for tenant, project in db.execute('SELECT tenant_id, id FROM projects').fetchall():
+                directory = self._directory(tenant, project)
+                assets = self._records(db, 'media_assets', tenant, project)
+                jobs = self._records(db, 'media_exports', tenant, project)
+                keep = {a['id'] + a['suffix'] for a in assets}
+                keep.update(j['id'] + '.mp4' for j in jobs if j['status'] == 'succeeded')
+                for path in directory.iterdir():
+                    if path.is_symlink():
+                        continue
+                    if path.is_dir() and path.name.startswith('render-'):
+                        shutil.rmtree(path)
+                    elif path.is_file() and path.name not in keep and path.suffix in FORMATS:
+                        try:
+                            owned = str(UUID(path.stem)) == path.stem
+                        except ValueError:
+                            owned = False
+                        if owned:
+                            path.unlink()
 
     def close(self):
         self.pool.shutdown(wait=True)
+        if not self.owner.closed:
+            fcntl.flock(self.owner, fcntl.LOCK_UN)
+            self.owner.close()
 
     def _directory(self, tenant, project):
         key = hashlib.sha256(f'{tenant}\0{project}'.encode()).hexdigest()
@@ -122,7 +152,8 @@ class MediaStudio:
         try:
             with closing(self.studio.connect()) as db:
                 assets = self._records(db, 'media_assets', tenant, project)
-            if len(assets) >= 50 or sum(a['size'] for a in assets) + length > MAX_PROJECT:
+            disk_size = sum(p.stat().st_size for p in self._directory(tenant, project).rglob('*') if p.is_file() and not p.is_symlink())
+            if len(assets) >= 50 or disk_size + length > MAX_PROJECT:
                 raise StudioError('storage_limit', 413)
             asset_id = str(uuid4())
             target = self._directory(tenant, project) / (asset_id + suffix)
@@ -229,9 +260,10 @@ class MediaStudio:
                         else:
                             command += ['-ss', str(entry['start'])]
                         command += ['-i', str(source)]
-                        if not asset['has_audio']:
-                            command += ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']
-                        command += ['-map', '0:v:0', '-map', '0:a:0' if asset['has_audio'] else '1:a:0',
+                        command += ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']
+                        if asset['has_audio']:
+                            command += ['-filter_complex', '[1:a][0:a]amix=inputs=2:duration=first:normalize=0[audio]']
+                        command += ['-map', '0:v:0', '-map', '[audio]' if asset['has_audio'] else '1:a:0',
                                     '-t', str(entry['duration']), '-vf',
                                     'scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24',
                                     '-c:v', 'libx264', '-threads', '1', '-preset', 'ultrafast', '-crf', '23',
@@ -246,7 +278,7 @@ class MediaStudio:
                                '-map_metadata', '-1', '-movflags', '+faststart', str(output)], 120)
                     output.chmod(0o600)
                     info = probe(output, '.mp4')
-                    if abs(info['duration'] - cut['duration']) > .25 * len(cut['entries']):
+                    if not info['has_audio'] or abs(info['duration'] - cut['duration']) > .25 * len(cut['entries']):
                         raise StudioError('invalid_media')
                     job.update(status='succeeded', size=output.stat().st_size, duration=info['duration'], finished_at=now())
         except Exception:
