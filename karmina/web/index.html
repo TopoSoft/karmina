@@ -9,6 +9,7 @@
   <link rel="preload" href="/assets/unbounded.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/media.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -101,6 +102,24 @@
           <div class="toolbar"><div class="progress-display"><span class="progress-light" aria-hidden="true"></span><span id="progress"></span></div><button id="export" class="button secondary" data-t="export" disabled></button></div>
           <div id="pipeline" class="pipeline"></div>
           <div class="workbench"><article class="artifact"><div class="artifact-heading"><div><p class="eyebrow" data-t="artifact"></p><h2 id="role-title"></h2></div><span id="revision"></span></div><p id="stage-hint"></p><label for="content" class="sr-only" data-t="content"></label><textarea id="content" rows="17" maxlength="24000"></textarea><div class="actions"><button id="draft" class="button secondary" data-t="draft"></button><button id="save" class="button secondary" data-t="save"></button><button id="approve" class="button primary" data-t="approve"></button></div><details><summary data-t="history"></summary><div id="history"></div></details></article><aside class="director-panel"><div id="role-portrait" class="portrait producer" aria-hidden="true"></div><span class="eyebrow" data-t="your_specialist"></span><h3 id="role-panel-name"></h3><p id="role-panel-description"></p><div class="panel-divider"></div><span class="small-status planned" data-t="manual_mode"></span><p class="panel-note" data-t="notice"></p></aside></div>
+          <section class="media-studio" aria-labelledby="media-title">
+            <h2 id="media-title" data-t="media_title"></h2>
+            <p data-t="media_intro"></p>
+            <p class="media-warning" data-t="media_warning"></p>
+            <form id="media-upload">
+              <label><span data-t="media_file"></span><input id="media-file" type="file" accept=".mp4,.png,.jpg,.jpeg" required></label>
+              <label class="media-consent"><input id="media-rights" type="checkbox" required><span data-t="media_rights"></span></label>
+              <button class="button primary" type="submit" data-t="media_upload"></button>
+            </form>
+            <h3 data-t="media_library"></h3><div id="media-assets" class="media-grid"></div>
+            <div class="media-heading"><h3 data-t="media_cut"></h3><span id="cut-total"></span></div>
+            <p data-t="media_limits"></p>
+            <div id="cut-entries"></div>
+            <p id="cut-revision" role="status"></p>
+            <div class="media-actions"><button id="cut-save" class="button secondary" data-t="cut_save"></button><button id="cut-render" class="button primary" data-t="cut_render"></button><button id="media-refresh" class="button secondary" data-t="media_refresh"></button></div>
+            <label><span data-t="cut_history"></span><select id="cut-history"></select></label>
+            <h3 data-t="media_exports"></h3><div id="media-exports" class="media-grid" aria-live="polite"></div>
+          </section>
         </section>
       </div>
     </div>
