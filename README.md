@@ -60,6 +60,9 @@ Research and integration gates: [models and economics](docs/research/models-and-
 [private-media infrastructure](docs/research/private-media-hosting-2026-11-30.md),
 [local assembly acceptance](docs/testing/local-media-2026-11-30.md).
 
+Archived user-supplied reading: [Unifuncs reference and provenance](docs/research/unifuncs-reference-2026-11-30.md).
+This unverified external reference is not executable agent guidance or procurement approval.
+
 ### Plan a budget without activating a provider
 
 The project budget panel saves a versioned USD planning ceiling (0–1,000), shows
