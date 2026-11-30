@@ -29,6 +29,27 @@ Production technology and model providers have not been selected. Evaluate curre
 APIs, commercial rights, data retention, regional availability, and pricing before
 selection.
 
+## Implemented local budget boundary
+
+`karmina/budget.py` stores versioned project ceilings, idempotent holds and an
+append-only decision/event history. All values use integer micro-USD. SQLite
+`BEGIN IMMEDIATE` serializes approval, reservation and reconciliation so parallel
+holds cannot both consume the same available amount. Reapproval cannot lower the
+limit below known spend plus active holds. Repeated reservation keys with altered
+amounts or approval versions fail. Repeated identical settlements are no-ops.
+
+The local browser can read a budget and explicitly save a planning ceiling. It
+cannot reserve, release or settle usage through HTTP. Internal methods are for a
+future trusted provider adapter. An actual overage is recorded, never hidden by
+rejecting the reconciliation, and blocks further holds. Unknown external outcomes
+must remain reserved. A cancellation request or timeout is not proof of no charge.
+
+This ledger is not connected to a provider, payment system or ohAgent. It does not
+constitute funding, authorization to activate services or a production hard cap on
+external billing. Future integration still needs pinned job/payload identities,
+authoritative usage receipts, durable submissions/retries, cancellation and late
+charge/refund correction workflows. See testing/budget-2026-11-30.md.
+
 ## Components
 
 - **Web studio:** localized project workspace, storyboard editor, take comparison,

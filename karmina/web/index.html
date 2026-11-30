@@ -102,6 +102,24 @@
           <div class="toolbar"><div class="progress-display"><span class="progress-light" aria-hidden="true"></span><span id="progress"></span></div><button id="export" class="button secondary" data-t="export" disabled></button></div>
           <div id="pipeline" class="pipeline"></div>
           <div class="workbench"><article class="artifact"><div class="artifact-heading"><div><p class="eyebrow" data-t="artifact"></p><h2 id="role-title"></h2></div><span id="revision"></span></div><p id="stage-hint"></p><label for="content" class="sr-only" data-t="content"></label><textarea id="content" rows="17" maxlength="24000"></textarea><div class="actions"><button id="draft" class="button secondary" data-t="draft"></button><button id="save" class="button secondary" data-t="save"></button><button id="approve" class="button primary" data-t="approve"></button></div><details><summary data-t="history"></summary><div id="history"></div></details></article><aside class="director-panel"><div id="role-portrait" class="portrait producer" aria-hidden="true"></div><span class="eyebrow" data-t="your_specialist"></span><h3 id="role-panel-name"></h3><p id="role-panel-description"></p><div class="panel-divider"></div><span class="small-status planned" data-t="manual_mode"></span><p class="panel-note" data-t="notice"></p></aside></div>
+          <section class="media-studio" aria-labelledby="budget-title">
+            <h2 id="budget-title" data-t="budget_title"></h2>
+            <p data-t="budget_notice"></p>
+            <div class="media-grid">
+              <p><span data-t="budget_available"></span>: <strong id="budget-available"></strong></p>
+              <p><span data-t="budget_reserved"></span>: <strong id="budget-reserved"></strong></p>
+              <p><span data-t="budget_spent"></span>: <strong id="budget-spent"></strong></p>
+            </div>
+            <p id="budget-overrun" class="media-warning" data-t="budget_overrun" hidden></p>
+            <form id="budget-form">
+              <label><span data-t="budget_limit"></span><input id="budget-limit" type="number" min="0" max="1000" step="0.000001" value="0.00" required></label>
+              <label class="media-consent"><input id="budget-confirm" type="checkbox" required><span data-t="budget_confirm"></span></label>
+              <button type="submit" class="button secondary" data-t="budget_save"></button>
+            </form>
+            <p id="budget-status" role="status"></p>
+            <button id="budget-reload" class="button secondary" data-t="budget_reload"></button>
+            <details><summary data-t="budget_events"></summary><div id="budget-history"></div></details>
+          </section>
           <section class="media-studio" aria-labelledby="media-title">
             <h2 id="media-title" data-t="media_title"></h2>
             <p data-t="media_intro"></p>

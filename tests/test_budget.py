@@ -76,6 +76,7 @@ class BudgetTests(unittest.TestCase):
         hold = self.reserve()
         result = self.ledger.release('alice', self.project, hold['id'])
         self.assertEqual(result, self.ledger.release('alice', self.project, hold['id']))
+        self.assertEqual(self.ledger.state('alice', self.project)['events'][-1]['amount_microusd'], 400_000)
         with self.assertRaisesRegex(StudioError, 'invalid_transition'):
             self.ledger.settle('alice', self.project, hold['id'], 0)
         second = self.reserve('job-2')
@@ -98,6 +99,32 @@ class BudgetTests(unittest.TestCase):
             self.approve(100_000, 1)
         self.approve(700_000, 1)
         self.assertFalse(self.ledger.state('alice', self.project)['over_budget'])
+
+    def test_duplicate_concurrency_and_independent_accounting_model(self):
+        self.approve(1_000_000)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            holds = list(pool.map(lambda _: self.reserve('same', 1_000), range(16)))
+        self.assertEqual(len({h['id'] for h in holds}), 1)
+        self.assertEqual(len(self.ledger.state('alice', self.project)['events']), 2)
+        expected_spent, expected_reserved = 0, 1_000
+        for index in range(30):
+            estimate = (index + 1) * 100
+            hold = self.reserve('model-' + str(index), estimate)
+            if index % 3 == 0:
+                self.ledger.release('alice', self.project, hold['id'])
+            elif index % 3 == 1:
+                actual = estimate + 10
+                self.ledger.settle('alice', self.project, hold['id'], actual)
+                expected_spent += actual
+            else:
+                expected_reserved += estimate
+            snapshot = BudgetLedger(Studio(self.studio.path)).state('alice', self.project)
+            self.assertEqual(snapshot['spent_microusd'], expected_spent)
+            self.assertEqual(snapshot['reserved_microusd'], expected_reserved)
+            self.assertEqual(snapshot['available_microusd'] + expected_reserved + expected_spent, 1_000_000)
+        for invalid in [True, -1, 0.1, float('nan'), '100']:
+            with self.assertRaisesRegex(StudioError, 'invalid_input'):
+                self.ledger.settle('alice', self.project, holds[0]['id'], invalid)
 
     def test_scope_persistence_and_reapproval_do_not_reset_usage(self):
         self.approve()

@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 
 from .studio import AGENTS, Studio, StudioError
 from .media import MediaStudio
+from .budget import BudgetLedger
 
 WEB = Path(__file__).parent / 'web'
 LOCAL_TENANT = 'local-director'
@@ -18,6 +19,8 @@ STATIC_FILES = {
     '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
     '/i18n.js': ('i18n.js', 'text/javascript; charset=utf-8'),
     '/experience-i18n.js': ('experience-i18n.js', 'text/javascript; charset=utf-8'),
+    '/budget.js': ('budget.js', 'text/javascript; charset=utf-8'),
+    '/budget-i18n.js': ('budget-i18n.js', 'text/javascript; charset=utf-8'),
     '/media.js': ('media.js', 'text/javascript; charset=utf-8'),
     '/media-i18n.js': ('media-i18n.js', 'text/javascript; charset=utf-8'),
     '/style.css': ('style.css', 'text/css; charset=utf-8'),
@@ -33,6 +36,7 @@ STATIC_FILES = {
 
 def make_server(path, port=8787):
     studio = Studio(path)
+    budget = BudgetLedger(studio)
     media = MediaStudio(studio)
 
     class Handler(BaseHTTPRequestHandler):
@@ -131,6 +135,13 @@ def make_server(path, port=8787):
                 parts = path.strip('/').split('/')
                 if len(parts) >= 3 and parts[:2] == ['api', 'projects']:
                     project_id = parts[2]
+                    if len(parts) == 4 and parts[3] == 'budget':
+                        if self.command == 'GET':
+                            return self.send(200, budget.state(LOCAL_TENANT, project_id))
+                        data = self.body()
+                        if set(data) != {'version', 'limit_microusd', 'confirmed'}:
+                            raise StudioError('invalid_input')
+                        return self.send(200, budget.approve(LOCAL_TENANT, project_id, data['version'], data['limit_microusd'], data['confirmed']))
                     if self.command == 'GET' and len(parts) == 4 and parts[3] == 'media':
                         return self.send(200, media.state(LOCAL_TENANT, project_id))
                     if self.command == 'POST' and len(parts) == 4 and parts[3] == 'assets':

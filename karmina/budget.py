@@ -11,7 +11,7 @@ from uuid import uuid4
 from .studio import StudioError, now
 
 MAX_LIMIT = 1_000_000_000  # Local planning ceiling: USD 1,000.
-MAX_ACTUAL = 9_000_000_000_000_000
+MAX_ACTUAL = 9_000_000_000_000  # 1,000 holds still sum below JavaScript's safe integer limit.
 
 
 def integer(value, maximum, positive=False):
@@ -73,7 +73,9 @@ class BudgetLedger:
             budget = {'version': version + 1, 'limit_microusd': limit_microusd, 'approved_at': now()}
             db.execute('INSERT INTO project_budgets VALUES (?, ?, ?) ON CONFLICT (tenant_id, project_id) DO UPDATE SET data=excluded.data', (tenant, project, json.dumps(budget)))
             self._event(db, tenant, project, 'approval', **budget)
-            return self._summary(db, tenant, project)
+            result = self._summary(db, tenant, project)
+            result['events'] = [json.loads(row[0]) for row in db.execute('SELECT data FROM budget_events WHERE tenant_id=? AND project_id=? ORDER BY rowid', (tenant, project))]
+            return result
 
     def reserve(self, tenant, project, request_key, estimate_microusd, approval_version):
         """Internal future-adapter gate. Reusing the key never submits new work."""
@@ -127,7 +129,8 @@ class BudgetLedger:
                 # Record authoritative overage rather than hiding a real bill.
                 hold['actual_microusd'] = actual_microusd
             db.execute('UPDATE budget_holds SET data=? WHERE tenant_id=? AND project_id=? AND id=?', (json.dumps(hold), tenant, project, hold_id))
-            self._event(db, tenant, project, status, hold_id=hold_id, amount_microusd=actual_microusd)
+            self._event(db, tenant, project, status, hold_id=hold_id,
+                        amount_microusd=hold['estimate_microusd'] if actual_microusd is None else actual_microusd)
             return hold
 
     def settle(self, tenant, project, hold_id, actual_microusd):

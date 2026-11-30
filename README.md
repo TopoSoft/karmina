@@ -60,6 +60,19 @@ Research and integration gates: [models and economics](docs/research/models-and-
 [private-media infrastructure](docs/research/private-media-hosting-2026-11-30.md),
 [local assembly acceptance](docs/testing/local-media-2026-11-30.md).
 
+### Plan a budget without activating a provider
+
+The project budget panel saves a versioned USD planning ceiling (0–1,000), shows
+available/reserved/recorded amounts and preserves decision history. Confirmation
+is explicit. Two-tab conflicts preserve your input until you deliberately reload.
+Values use integer micro-USD end to end, including sub-cent ceilings.
+
+This is local bookkeeping, **not payment authorization, credit purchase or a
+working paid generation feature**. Internal reservation/reconciliation methods are
+not browser mutation endpoints. They are tested gates for a future trusted adapter,
+not proof that an external provider cannot overspend. See [budget boundary and
+acceptance](docs/testing/budget-2026-11-30.md).
+
 ## Validate
 
 ```sh
@@ -67,11 +80,13 @@ python3 -m unittest discover -s tests -v
 node --check karmina/web/app.js
 node --check karmina/web/i18n.js
 node --check karmina/web/media.js
+node --check karmina/web/budget.js
 node --test tests/i18n.test.mjs
 # Optional: requires Playwright Python package and Chromium installed separately
 PYTHONPATH=. python3 tests/browser_acceptance.py
 PYTHONPATH=. python3 tests/cinematic_acceptance.py
 PYTHONPATH=. python3 tests/media_acceptance.py
+PYTHONPATH=. python3 tests/budget_acceptance.py
 ```
 
 See [agent runtime boundary](docs/agents.md) and

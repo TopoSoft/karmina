@@ -13,6 +13,11 @@ remain incomplete. Local assembly is not the complete film-production acceptance
 - Delivered: provider-free local editing from existing owned test assets, with
   original preservation, rights acknowledgement, revision conflict checks,
   explicit saved-cut rendering and interrupted-job recovery.
+- Delivered next gate: a localized planning-ceiling panel plus tenant-scoped
+  atomic reservations and idempotent usage reconciliation in `karmina/budget.py`.
+  Approval/history persist, two-tab conflicts preserve edits, overages remain
+  visible and block new holds. [Budget acceptance](testing/budget-2026-11-30.md).
+  This is not a provider connection, payment authorization or external billing cap.
 - Evidence: [local media acceptance](testing/local-media-2026-11-30.md) and
   [independent review](testing/media-review-2026-11-30.md).
 - [Model/economics research](research/models-and-resale-2026-11-30.md): shortlist
@@ -28,8 +33,9 @@ remain incomplete. Local assembly is not the complete film-production acceptance
   review. Open-source local candidates require hardware benchmarks and license
   notices, not an assumption of free inference or universal output suitability.
 - Production gates still include identity, private encrypted storage, hardened
-  media workers, consent/rights lifecycle, cancellation/deletion, usage ledger,
-  support and billing. No production deploy or paid activation was performed.
+  media workers, consent/rights lifecycle, cancellation/deletion, authoritative
+  provider-linked usage, support and billing. The local planning ledger does not
+  close those production gates. No production deploy or paid activation occurred.
 
 ## 1. Local studio skeleton
 

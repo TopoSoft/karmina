@@ -47,6 +47,24 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(self.request('POST', '/api/projects', {}, {'Content-Type': 'text/plain'})[0], 415)
         self.assertEqual(self.request('GET', '/../../etc/passwd')[0], 404)
 
+    def test_budget_planning_api_requires_confirmation_and_preserves_no_provider_boundary(self):
+        _, body, _ = self.request('POST', '/api/projects', {'title': 'Budget film', 'brief': 'Own test', 'mode': 'animation', 'language': 'en'})
+        base = '/api/projects/' + json.loads(body)['id'] + '/budget'
+        self.assertEqual(self.request('GET', base)[0], 200)
+        self.assertEqual(self.request('POST', base, {'version': 0, 'limit_microusd': 1_000_000, 'confirmed': False})[0], 400)
+        status, body, _ = self.request('POST', base, {'version': 0, 'limit_microusd': 1_000_000, 'confirmed': True})
+        self.assertEqual(status, 200)
+        state = json.loads(body)
+        self.assertEqual(state['available_microusd'], 1_000_000)
+        self.assertFalse(state['provider_connected'])
+        self.assertEqual(self.request('POST', base, {'version': 0, 'limit_microusd': 1, 'confirmed': True})[0], 409)
+        self.assertEqual(self.request('POST', base, {'version': 1, 'limit_microusd': 1, 'confirmed': True, 'tenant_id': 'bob'})[0], 400)
+        self.assertEqual(self.request('POST', base, {'version': 1, 'limit_microusd': 1, 'confirmed': True}, {'Origin': 'https://evil.example'})[0], 403)
+        for action in ['reserve', 'settle', 'release']:
+            self.assertEqual(self.request('POST', base + '/' + action, {})[0], 404)
+        self.assertEqual(self.request('GET', '/api/projects/foreign/budget')[0], 404)
+        self.assertFalse(json.loads(self.request('GET', '/api/config')[1])['media_generation'])
+
     def test_real_http_pipeline_and_error_codes(self):
         status, body, _ = self.request('POST', '/api/projects', {'title': 'Cinema', 'brief': 'A fictional story.', 'mode': 'photorealistic', 'language': 'lv'})
         self.assertEqual(status, 201)

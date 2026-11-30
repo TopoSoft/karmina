@@ -1,5 +1,6 @@
 import { messages } from './i18n.js';
 import { createMediaStudio } from './media.js';
+import { createBudgetPanel } from './budget.js';
 
 const $ = id => document.getElementById(id);
 const roles = ['producer', 'writer', 'art_director', 'director', 'sound_designer', 'reviewer'];
@@ -9,14 +10,18 @@ if (!messages[language]) language = 'ru';
 let project = null, selected = 0, projects = [], busy = false, activeAgent = null;
 const t = key => messages[language][key] || messages[language].internal_error;
 const localMedia = createMediaStudio(t, error);
+const budgetPanel = createBudgetPanel(t, api, code => error(code, 'budget'), () => {
+  if ($('error').dataset.owner === 'budget') $('error').hidden = true;
+});
 const worksheetDirty = () => project && $('content').value !== (project.steps[selected].artifact?.content || '');
-const dirty = () => worksheetDirty() || localMedia.dirty();
+const dirty = () => worksheetDirty() || localMedia.dirty() || budgetPanel.dirty();
 const leave = () => {
   if (localMedia.working()) { error('media_busy'); return false; }
+  if (budgetPanel.working()) { error('budget_working'); return false; }
   return !dirty() || window.confirm(t('unsaved'));
 };
 
-function error(code) { $('error').textContent = t(code); $('error').hidden = false; }
+function error(code, owner = 'app') { $('error').dataset.owner = owner; $('error').textContent = t(code); $('error').hidden = false; }
 async function api(path, data) {
   let response;
   try { response = await fetch(path, data === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); }
@@ -51,6 +56,7 @@ function enterStudio(mode) {
 }
 function newProject(mode) {
   localMedia.open(null);
+  budgetPanel.open(null);
   project = null;
   $('project-form').reset();
   if (mode) $('project-form').elements.mode.value = mode;
@@ -78,6 +84,7 @@ function localize() {
   if (project) render();
   if (activeAgent) fillAgent(activeAgent);
   localMedia.localize();
+  budgetPanel.localize();
 }
 function renderCrew() {
   $('crew-grid').replaceChildren();
@@ -115,6 +122,7 @@ function renderProjects() {
 function open(p) {
   project = p;
   localMedia.open(p.id);
+  budgetPanel.open(p.id);
   selected = Math.max(0, p.steps.findIndex(s => s.status !== 'approved'));
   $('create').hidden = true; $('studio').hidden = false;
   setView(true, false);
