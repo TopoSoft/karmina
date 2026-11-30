@@ -45,6 +45,119 @@ Acceptance: independent security checks, cross-tenant tests, restore exercise,
 usage reconciliation, and a complete client review/export workflow. Production
 deployment remains subject to explicit authorization.
 
+## Product usability priorities, added 2026-11-30
+
+These are planned requirements, not implemented capabilities. They adapt useful
+patterns observed on the [Neurover public landing page](https://neurover.io/)
+on 2026-11-30: connected text/image/video/audio steps, nearby references, a media
+library, reusable results, contextual assistance, mobile chat, and pre-run cost
+estimates. Only public presentation was reviewed, not paid generation, security,
+provider compatibility, or commercial performance. Do not copy its branding,
+assets, wording, model claims, or prices. Karmina remains an author-led film
+production workflow, not a generic model catalog.
+
+### P0: Make the first project understandable (milestone 1)
+
+- Explain the journey as: describe the story, add references, approve the shots,
+  create takes, assemble sound and picture, review, export. Lead with the desired
+  result rather than agents, nodes, providers, or internal architecture.
+- Provide a guided default view with one obvious next action, progress, and a
+  short explanation of what each stage produces. Offer an optional connected
+  canvas for advanced users, synchronized with the same project and revisions.
+  Understanding a node graph must never be required to finish a film.
+- Start from editable templates: a short animated story, a photorealistic scene,
+  and a product advertisement. Ask for audience, duration, format, references,
+  and budget rather than starting with a model picker. Clearly label examples
+  and fixtures; templates must not imply working generation.
+- Keep references beside the relevant character, shot, or sound task. Show their
+  purpose, ownership/permission, and which revisions depend on them.
+- Add one project media library for original drawings, references, storyboards,
+  takes, and audio. Preserve provenance and selected versions when reusing an
+  asset in another shot or project, subject to ownership and tenant boundaries.
+
+Acceptance: a new director can create and reopen a project in either mode, locate
+the next step and attached references without understanding graph terminology,
+and explain the intended output. Guided and canvas views must not diverge or lose
+edits. Test keyboard operation, narrow screens, and EN/LV/RU labels. Asset features
+remain blocked on the relevant privacy and access-control checks.
+
+### P0: Show and control the complete cost (milestone 2)
+
+- Before any paid action, show the selected inputs, output settings, estimate,
+  available balance, approved ceiling, and what the price includes. If internal
+  credits are used, show their monetary equivalent and conversion basis.
+- Separate estimates, reserved funds, actual charges, released reservations,
+  and refunds. Account for failed attempts and retries, not only selected takes.
+- Require explicit confirmation for a single step or chain. Connecting assets
+  must not start generation. Validate input compatibility before submission.
+- Show which steps a chain will execute, reuse, or invalidate, with an aggregate
+  estimate. Pause for renewed approval if settings or scope exceed authorization.
+- Display queued/running/succeeded/failed/cancel-requested states, safe retry,
+  and cancellation limitations. A cancel request does not guarantee no charge.
+
+Acceptance: extend milestone 2 tests to cover per-step and whole-chain ceilings,
+duplicate confirmations, partial failure, actual-versus-estimated reconciliation,
+and no chargeable submission without server-side authorization. Record the full
+cost of a real trial, including unsuccessful attempts, separately from mocks.
+Do not adopt a competitor's credit ratios or provider claims as validated facts.
+
+### P1: Preserve creative context and successful work (milestones 2 and 3)
+
+- Keep assistance beside the current scene or shot, with visible context and
+  references. Suggestions become explicit revisions, never silent edits to
+  approved work. Live assistance remains dependent on the agent runtime boundary.
+- Let the director generate one step or an approved chain, compare candidate
+  takes, select a previous result, and rerun only a chosen step. Preserve history,
+  lineage, and the last successful take after failures.
+- Track dependencies: changing an approved reference marks affected downstream
+  work for review instead of silently regenerating or deleting it. Reapproval
+  and budget confirmation precede further paid work.
+- Continue a selected image into motion and sound while retaining its source
+  references. Integrate with shot order and the timeline, not a disconnected
+  canvas that stops before editing and export.
+- On mobile web, prioritize guided/chat interaction, references, previews,
+  approvals, and budget confirmation. Keep detailed canvas/timeline editing for
+  larger screens where appropriate. Native mobile apps remain out of first scope.
+
+Acceptance: in both modes, replace one shot without changing other selected takes,
+restore a previous selection, and trace the final cut back to inputs and approved
+revisions. Test failure recovery and desktop/mobile state consistency. Complete
+the actual MP4 acceptance in milestone 3; a functioning canvas alone is not done.
+
+### P1: Earn trust with evidence and plain explanations (milestones 3 and 4)
+
+- Build real examples showing the brief, permitted source material, storyboard,
+  selected takes, final playable cut, elapsed time, and total cost including
+  retries. Include an animation and a photorealistic example, with limitations.
+- Explain privacy precisely: private storage, permission-checked temporary access,
+  provider transfers, retention, deletion, and authorized review sharing. Do not
+  promise that only the owner can ever see media when providers process it.
+- Explain billing, included usage, expiry, cancellation, refunds, and renewal
+  terms before purchase. Validate pricing with real task economics and customer
+  feedback; larger plans need a clearly stated benefit beyond a larger number.
+- Publish a usable support contact, concise FAQ, and clear separation between
+  available features, preview features, and roadmap items. Never market planned
+  video generation as already delivered.
+- Validate three representative tasks: an animated story, a photorealistic scene,
+  and a product advertisement. Record completion, total cost, time to first useful
+  result, retries, director-rated quality/continuity, and whether users return to
+  make a second project. Establish measured baselines before setting targets.
+
+Acceptance: independently reproduce the published examples, verify their costs
+and rights, and test media access across tenants and invited reviewers. Observe
+new users completing the intended workflow rather than judging only the landing
+page. Production, paid activation, and customer uploads retain existing gates.
+
+### Sequencing and boundaries
+
+Improve explanation and guided local preproduction first. Add references and
+library only with safe storage/access controls, then controlled single-step
+generation, then chains and take reuse, then film assembly and evidenced customer
+onboarding. A node canvas, many model integrations, subscription sales, and a
+public template marketplace are not prerequisites for the first complete film.
+This roadmap update authorizes no provider activation, purchases, deployment,
+secret changes, or implementation beyond documentation.
+
 ## Evidence discipline
 
 Record executed commands and results for each implementation milestone. A mock
