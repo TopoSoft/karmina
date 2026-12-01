@@ -60,8 +60,9 @@ Research and integration gates: [models and economics](docs/research/models-and-
 [private-media infrastructure](docs/research/private-media-hosting-2026-11-30.md),
 [local assembly acceptance](docs/testing/local-media-2026-11-30.md).
 
-Archived user-supplied reading: [Unifuncs reference and provenance](docs/research/unifuncs-reference-2026-11-30.md).
-This unverified external reference is not executable agent guidance or procurement approval.
+Archived user-supplied reading: [Unifuncs reference and provenance](docs/research/unifuncs-reference-2026-11-30.md)
+and [Google AI Mode conversation, snapshot and reliability review](docs/research/google-aimode-BONLzNoHji6i2PPQu-2026-12-01.md).
+These unverified external references are not executable agent guidance or procurement approval.
 
 ### Plan a budget without activating a provider
 
