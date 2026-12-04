@@ -2,12 +2,53 @@
 
 The long-term design below is not a deployed system. The current local slice uses
 Python's standard-library HTTP server, SQLite snapshots, and browser JavaScript.
-It implements project/artifact/approval boundaries, not media production or SaaS
-authentication. See agents.md for its relationship to ohAgent.
+It implements project/artifact/approval boundaries plus conventional local
+MP4/PNG/JPEG import, versioned cuts and asynchronous FFmpeg MP4 assembly, not AI
+media generation or SaaS authentication. See agents.md for its relationship to ohAgent.
+
+## Implemented local media boundary
+
+`karmina/media.py` stores tenant/project-scoped metadata in SQLite and binary media
+in private generated directories beside the database. Original filenames are
+metadata, never filesystem paths. Cut snapshots pin immutable asset IDs and edits.
+One bounded worker assembles 720p24 H.264/AAC outputs, preserving source sound and
+padding silent intervals. HTTP playback supports byte ranges. Imports and renders
+are serialized. An advisory directory lock excludes a second process. Startup
+fails interrupted jobs and reconciles generated orphan files without rerunning
+paid or local work. No provider credentials or submissions exist.
+
+The 1 GiB project admission check includes derivatives, but rendering can have
+additional temporary overhead under per-file/process limits. This Linux prototype
+is trusted-file-only: no decoder sandbox, encryption, user authentication, secure
+deletion or production storage guarantees. Never expose it publicly or use it for
+intimate/client-confidential media. UI rights confirmation is not legal clearance.
+Local assembly does not fulfill the future generation, take comparison, budget
+ledger, cancellation, multi-user isolation or independent quality-review milestones.
 
 Production technology and model providers have not been selected. Evaluate current
 APIs, commercial rights, data retention, regional availability, and pricing before
 selection.
+
+## Implemented local budget boundary
+
+`karmina/budget.py` stores versioned project ceilings, idempotent holds and an
+append-only decision/event history. All values use integer micro-USD. SQLite
+`BEGIN IMMEDIATE` serializes approval, reservation and reconciliation so parallel
+holds cannot both consume the same available amount. Reapproval cannot lower the
+limit below known spend plus active holds. Repeated reservation keys with altered
+amounts or approval versions fail. Repeated identical settlements are no-ops.
+
+The local browser can read a budget and explicitly save a planning ceiling. It
+cannot reserve, release or settle usage through HTTP. Internal methods are for a
+future trusted provider adapter. An actual overage is recorded, never hidden by
+rejecting the reconciliation, and blocks further holds. Unknown external outcomes
+must remain reserved. A cancellation request or timeout is not proof of no charge.
+
+This ledger is not connected to a provider, payment system or ohAgent. It does not
+constitute funding, authorization to activate services or a production hard cap on
+external billing. Future integration still needs pinned job/payload identities,
+authoritative usage receipts, durable submissions/retries, cancellation and late
+charge/refund correction workflows. See testing/budget-2026-11-30.md.
 
 ## Components
 

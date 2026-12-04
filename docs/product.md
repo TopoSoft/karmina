@@ -13,6 +13,14 @@ production are business hypotheses, not validated pricing or revenue claims.
 
 ## Shared creative workflow
 
+Explain Karmina in outcome-first terms: **turn your drawings or idea into a short
+film, one approved step at a time**. The director keeps control of the story,
+references, selected takes, and spending. Use a guided workflow by default, with
+an optional visual canvas rather than requiring users to learn nodes or agents.
+See [product usability priorities](delivery.md#product-usability-priorities-added-2026-11-30)
+for planned capabilities, sequencing, and acceptance checks. This describes the
+product direction, not the current local worksheet implementation.
+
 1. Create a project and choose animation or photorealistic mode.
 2. Upload original material and record ownership or permission.
 3. Develop a brief, story, script, characters, and world references.

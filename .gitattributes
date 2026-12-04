@@ -1,0 +1,4 @@
+# Preserve imported source snapshots byte-for-byte across platforms.
+docs/reference/fly-cat-previs-source-*.txt -text
+# Embedded base64 images make a textual diff of the full export unhelpful.
+docs/reference/fly-cat-previs-full-*.html.txt -text -diff
